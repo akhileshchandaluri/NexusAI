@@ -8,6 +8,7 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
+from . import dense
 from .search import keyword, records
 
 load_dotenv(Path(__file__).parents[1] / ".env")
@@ -17,7 +18,7 @@ app = FastAPI(title="NexusAI")
 class Query(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
     question: str = Field(min_length=1, max_length=500)
-    mode: Literal["keyword"] = "keyword"
+    mode: Literal["keyword", "semantic"] = "keyword"
     generate: bool = False
 
 
@@ -48,7 +49,10 @@ def generate(question, sources):
 
 @app.get("/api/health")
 def health():
-    return {"generation": bool(os.getenv("GEMINI_API_KEY")), "modes": ["keyword"]}
+    return {
+        "generation": bool(os.getenv("GEMINI_API_KEY")),
+        "modes": ["semantic", "keyword"] if dense.available() else ["keyword"],
+    }
 
 
 @app.get("/api/records")
@@ -58,7 +62,15 @@ def workspace():
 
 @app.post("/api/search")
 def search(query: Query):
-    sources = keyword(query.question)
+    fallback = False
+    if query.mode == "semantic":
+        try:
+            sources = dense.semantic(query.question)
+        except Exception:
+            fallback = True
+            sources = keyword(query.question)
+    else:
+        sources = keyword(query.question)
     answer = None
     message = (
         "Inspect the matching records below."
@@ -81,6 +93,8 @@ def search(query: Query):
                 )
         except Exception:
             message = "Generation unavailable. Showing retrieved records only."
+    if fallback:
+        message = "Semantic search unavailable. Used keyword search. " + message
     return {"sources": sources, "answer": answer, "message": message}
 
 

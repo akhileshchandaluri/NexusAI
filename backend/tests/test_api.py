@@ -37,7 +37,9 @@ def test_model(monkeypatch):
         monkeypatch.setattr(
             main,
             "generate",
-            lambda *_, citation=citation: main.Answer(text="Export", citations=[citation]),
+            lambda *_, citation=citation: main.Answer(
+                text="Export", citations=[citation]
+            ),
         )
         assert bool(ask("csv").json()["answer"]) == (citation == 21)
     monkeypatch.setattr(main, "generate", lambda *_: 1 / 0)
