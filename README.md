@@ -29,3 +29,14 @@ The API checks returned source IDs against retrieved records. Always review the 
 From backend, run `uv run python -m app.models` to download the pinned MiniLM tokenizer and ONNX weights (about 91 MB). Refresh the workspace to enable the search selector. The first semantic query builds a disposable SQLite embedding cache. To compare the methods, search for “night mode” with both settings.
 
 POST /api/search accepts a JSON question, mode ("keyword" or "semantic") and generate (default false). Semantic retrieval uses normalized 384-dimensional vectors, a 0.25 cosine cutoff and up to three results. If the encoder fails, the response flags a fallback to keyword search.
+
+## Retrieval benchmark
+
+After downloading the model, run `uv run python benchmark.py` from backend. The development set contains ten answerable questions about twelve synthetic records.
+
+| Search | Hit@3 | Mean Recall@3 |
+| --- | ---: | ---: |
+| Keyword | 9/10 | 90% |
+| MiniLM | 10/10 | 100% |
+
+Hit@3 counts queries where at least one expected record appeared in the first three results. Mean Recall@3 averages the fraction of expected records found per query. Neither metric measures answer correctness or penalizes irrelevant extra records. MiniLM also returned an unrelated session change for “night mode”. On the separate unanswerable approval question, keyword retrieval returned three records and MiniLM returned none. These are small development-set results. Performance on real repositories remains untested.
