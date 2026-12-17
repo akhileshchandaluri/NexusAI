@@ -1,0 +1,329 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  font:
+    15px/1.5 system-ui,
+    sans-serif;
+  color: #172139;
+  background: #f9fafc;
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+button,
+header,
+nav,
+footer,
+h4,
+.tools,
+.heading,
+summary,
+.suggest {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 248px 1fr;
+  min-height: 100vh;
+}
+aside {
+  background: #111b32;
+  color: #c6cfe1;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+header {
+  font-size: 23px;
+  color: white;
+  font-weight: 700;
+  letter-spacing: -1px;
+  padding: 0 8px 30px;
+}
+b {
+  display: grid;
+  place-items: center;
+  background: #536bff;
+  border-radius: 10px;
+  width: 34px;
+  height: 34px;
+}
+b svg {
+  width: 23px;
+  height: 23px;
+}
+aside button,
+footer {
+  padding: 11px 14px;
+  border-radius: 9px;
+  font-size: 14px;
+}
+aside small,
+em,
+.tools button {
+  margin-left: auto;
+}
+.new {
+  background: #465fea;
+  color: white;
+  margin-bottom: 18px;
+  justify-content: center;
+  font-weight: 600;
+}
+aside button:hover,
+.active {
+  background: #263451;
+  color: white;
+}
+.recent {
+  margin: 30px 6px;
+  color: #aab7cc;
+  font-size: 13px;
+}
+.recent button {
+  width: 200px;
+  padding: 8px 2px;
+}
+.recent span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.recent p {
+  color: #9daac1;
+}
+footer {
+  margin-top: auto;
+  border-top: 1px solid #34405a;
+  border-radius: 0;
+  padding-top: 20px;
+}
+main {
+  min-width: 0;
+}
+nav {
+  height: 72px;
+  padding: 0 5%;
+  background: white;
+  border-bottom: 1px solid #e6e9ef;
+  font-size: 14px;
+}
+em {
+  font-size: 12px;
+  color: #107453;
+  font-style: normal;
+}
+em:before {
+  content: "";
+  display: inline-block;
+  background: #26b786;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 7px;
+}
+article {
+  width: min(90%, 820px);
+  margin: clamp(36px, 8vh, 96px) auto;
+}
+h4 {
+  font-size: 12px;
+  letter-spacing: 1.3px;
+  margin: 0 0 10px;
+}
+article h4,
+a,
+.heading button {
+  color: #3955df;
+}
+h1 {
+  font-size: clamp(27px, 3.4vw, 44px);
+  letter-spacing: -0.05em;
+  line-height: 1.15;
+  margin: 0;
+}
+p,
+small {
+  color: #68758a;
+}
+p {
+  margin: 10px 0;
+}
+form,
+section,
+.answer {
+  background: white;
+  border: 1px solid #dde2ed;
+  border-radius: 16px;
+}
+form {
+  padding: 18px;
+  margin: 28px 0 14px;
+  box-shadow: 0 5px 20px #233a760a;
+}
+form:focus-within {
+  border-color: #617dff;
+}
+form > input {
+  width: 100%;
+  font-size: 17px;
+  cursor: text;
+  outline: none;
+}
+.tools {
+  margin-top: 26px;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.tools button {
+  background: #425eea;
+  color: white;
+  border-radius: 10px;
+  padding: 11px;
+}
+select,
+.suggest button {
+  background: #eff2fa;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+select {
+  font-weight: 600;
+}
+.suggest {
+  flex-wrap: wrap;
+  margin-bottom: 34px;
+}
+.suggest button {
+  background: white;
+  border: 1px solid #dde2ed;
+  border-radius: 20px;
+}
+.suggest svg,
+.heading svg {
+  width: 14px;
+}
+.suggest button:hover,
+summary:hover,
+details:target {
+  background: #eff3ff;
+}
+.heading {
+  justify-content: space-between;
+}
+.heading button {
+  font-size: 14px;
+}
+.answer {
+  padding: 12px 20px;
+  border-left: 4px solid #526bed;
+}
+section {
+  overflow: hidden;
+}
+section:empty {
+  display: none;
+}
+details + details {
+  border-top: 1px solid #edf0f6;
+}
+summary {
+  padding: 17px;
+  cursor: pointer;
+  font-size: 14px;
+}
+strong {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+summary span {
+  margin-left: auto;
+  font-size: 12px;
+  text-transform: capitalize;
+}
+summary svg:last-child {
+  color: #8690a5;
+}
+details[open] summary svg:last-child {
+  transform: rotate(90deg);
+}
+details p {
+  font-size: 14px;
+  margin: 0 44px 16px;
+}
+.open {
+  color: #118062;
+}
+.merged {
+  color: #8652cf;
+}
+.closed {
+  color: #516abe;
+}
+@media (max-width: 760px) {
+  .layout {
+    display: block;
+  }
+  aside {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 12px;
+  }
+  header {
+    padding: 0;
+    font-size: 18px;
+    margin-right: auto;
+  }
+  .recent,
+  footer,
+  nav,
+  .new,
+  aside small,
+  summary span {
+    display: none;
+  }
+  aside button {
+    padding: 8px;
+    font-size: 12px;
+  }
+  article {
+    margin: 35px auto;
+  }
+  summary {
+    padding: 13px;
+    font-size: 13px;
+  }
+  .tools {
+    gap: 5px;
+  }
+  .suggest {
+    gap: 5px;
+  }
+  .suggest button {
+    font-size: 12px;
+  }
+  form {
+    padding: 12px;
+  }
+}

@@ -1,18 +1,25 @@
 # NexusAI
 
-NexusAI is a planned assistant for software teams catching up on GitHub activity.
+Explore a fictional team's GitHub issues and pull requests with evidence-backed search. The Atlas demo contains 12 sample records. Real repository import is planned.
 
-> What changed since Monday, and what is still blocking our release?
+## Run locally
 
-NexusAI will use GitHub issues and pull requests to summarize merged changes, distinguish active blockers from resolved ones, and link each claim to its source. When the available records leave a question unanswered, the assistant will flag the missing evidence.
+Use Python 3.13 with uv and Node.js 24 with npm. From the repository root run
 
-## Planned features
+```sh
+cd frontend
+npm ci
+npm run build
+cd ../backend
+uv sync --locked
+uv run pytest
+uv run uvicorn app.main:app
+```
 
-- Read-only GitHub integration with follow-up searches across linked issues and pull requests
-- Answers with citations and user-controlled project memory
-- Automated checks for retrieval quality, unsupported claims and access boundaries
-- A demo workspace with sample project data
+Open [the workspace](http://127.0.0.1:8000) or [API explorer](http://127.0.0.1:8000/docs). Try “Android login” and compare issue #12 with pull request #18. With the server running, run `npm test` in frontend with Chrome installed.
 
-## Status
+## Optional generation
 
-Early planning. No application or hosted demo is available yet.
+For local use, copy .env.example to backend/.env and supply a Gemini key. Restart the server. Selecting Send to Gemini sends your question and up to three matching records to the configured model. Use sample data only. Keep the server on localhost. Provider quotas apply. Without a key you can search and inspect evidence directly.
+
+The API checks returned source IDs against retrieved records. Always review the evidence for factual support.
