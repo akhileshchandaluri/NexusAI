@@ -1,0 +1,11 @@
+[project]
+name="nexusai"
+version="0.1.0"
+requires-python=">=3.13,<3.14"
+dependencies=[
+ "fastapi>=0.115","uvicorn","httpx","google-genai>=1","python-dotenv"
+]
+[dependency-groups]
+dev=["pytest","pytest-cov","ruff"]
+[tool.pytest.ini_options]
+pythonpath=["."]

@@ -7,3 +7,11 @@ __pycache__/
 node_modules/
 .next/
 *.log
+
+dist/
+*.db*
+.ruff_cache/
+.coverage
+test-results/
+playwright-report/
+*.tsbuildinfo

@@ -1,0 +1,74 @@
+[
+  {
+    "id": 21,
+    "status": "open",
+    "title": "CSV export drops records",
+    "body": "Large reports lose rows after 1,000 entries. Release blocker until row counts match."
+  },
+  {
+    "id": 18,
+    "status": "merged",
+    "title": "Restore Android sign-in",
+    "body": "Fixes #12. Retest passed on Android 14. Login no longer blocks release."
+  },
+  {
+    "id": 12,
+    "status": "closed",
+    "title": "Login crashes on Android",
+    "body": "The mobile app exits during authentication. Previously marked release blocker. Resolved by #18."
+  },
+  {
+    "id": 22,
+    "status": "open",
+    "title": "Refresh settings icon",
+    "body": "Replace the gear illustration. Cosmetic only, safe to ship later."
+  },
+  {
+    "id": 26,
+    "status": "open",
+    "title": "Invite email arrives late",
+    "body": "Team invitations take ten minutes to reach new members. Investigation in progress."
+  },
+  {
+    "id": 30,
+    "status": "merged",
+    "title": "Speed up dashboard queries",
+    "body": "Added an index on workspace ID to reduce database load."
+  },
+  {
+    "id": 31,
+    "status": "open",
+    "title": "Keyboard focus skips filters",
+    "body": "Tab navigation misses the date picker in the activity panel."
+  },
+  {
+    "id": 32,
+    "status": "merged",
+    "title": "Add dark theme",
+    "body": "System colour preference now controls the default appearance."
+  },
+  {
+    "id": 36,
+    "status": "open",
+    "title": "Missing invoice totals",
+    "body": "Tax amounts disappear from printed billing statements. Affects PDF only."
+  },
+  {
+    "id": 38,
+    "status": "merged",
+    "title": "Retry interrupted uploads",
+    "body": "Failed file transfers resume after a network reconnect."
+  },
+  {
+    "id": 40,
+    "status": "open",
+    "title": "Search ignores accents",
+    "body": "Names containing accented letters return empty results."
+  },
+  {
+    "id": 44,
+    "status": "merged",
+    "title": "Expire idle sessions",
+    "body": "Users are signed out after thirty minutes of inactivity."
+  }
+]
